@@ -1,16 +1,21 @@
 # Bellwake: The Drowned Belfry
 
-An original 2D metroidvania demo for Android, with a browser build. Explore four linked rooms, climb the abbey for an air dash, cross the broken causeway and defeat Vesper, the Bell Dragon. Three optional tide seals are hidden off the main path. The lantern at each entrance restores health and sets the respawn point for the current run.
+Play as Wick, a lantern courier in a brass helmet, in a short original Android metroidvania. Explore six linked areas, fight the Rootbound Knight and Vesper the Bell Dragon, collect five optional tide seals, and carry the light home.
 
 ## Play
-- Android: install Bellwake-Android.apk on Android 8.0 or later. It is a demo-signed, sideloadable APK, not a Play Store release. It plays offline and requests no permissions. Progress is per run.
-- Browser: open dist/index.html, or serve the dist directory with any static server.
-- Keyboard: arrows or A/D, Space jump, Z slash, X or Left Shift dash, E rest, Esc pause. Android has on-screen buttons and plays in landscape.
-- Tap or briefly hold Jump for different jump heights. Dash across the gap after acquiring the Tide Sigil. Vesper is most vulnerable after a charge or breath attack.
+Install the APK on Android 8.0 or later, or open dist/index.html in a desktop browser. The game works offline and needs no account. Rest at a lantern to move your checkpoint and restore health. Continue picks up from your last saved lantern.
 
-## Build and test
-The gameplay is written in JavaScript and renders to Canvas 2D. The Android app bundles the same files in a fullscreen WebView; it does not fetch any web resources. This is not a Unity project.
-Install Android SDK Platform 35, Build Tools 35.0.0, a JDK, and zip; set ANDROID_HOME, then run `bash android/build.sh`. The output is `build/Bellwake-Android.apk`. The generated development signing key stays in build/; keep your own signing key if you plan to distribute later.
-Run automated gameplay checks with `node tests/game-smoke.cjs`.
+| Action | Keyboard | Touch |
+| --- | --- | --- |
+| Move | Arrows / A/D | Arrows |
+| Jump | Space | Jump |
+| Sword | Z | Slash |
+| Dash | X / Left Shift | Dash |
+| Rest and save | E near a lantern | Rest |
+| Pause | Esc | Pause |
 
-Original characters and environments, with generated background paintings. No Hollow Knight game assets are included.
+Ground dash works from the start. Find the Tide Sigil in the abbey to unlock air dash. Use it at the broken causeway.
+
+## Build and verify
+This is a Canvas 2D and JavaScript game, bundled in an offline Android WebView shell. It is not a Unity project. The Android app has no network permission. All art, three music loops and 16 sound effects are bundled. The audio source is in tools/render-audio.py; rendering requires FFmpeg, NumPy, and SciPy.
+Install Android SDK Platform 36, Build Tools 36.0.0, a JDK and zip; set ANDROID_HOME and run bash android/build.sh. Run node tests/game-smoke.cjs for the gameplay tests. For an unsigned Android App Bundle, set BUNDLETOOL_JAR to the official bundletool and run bash android/bundle.sh after building. Do not use the demo signing key for your Play upload.

@@ -8,12 +8,16 @@ import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
+import android.webkit.WebResourceResponse;
+import java.io.InputStream;
+import java.io.IOException;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 public final class MainActivity extends Activity {
   private WebView game;
-  private static final String ENTRY = "file:///android_asset/index.html";
+  private static final String HOST = "bellwake.invalid";
+  private static final String ENTRY = "https://" + HOST + "/index.html";
   @Override public void onCreate(Bundle state) {
     super.onCreate(state);
     game = new WebView(this);
@@ -26,7 +30,24 @@ public final class MainActivity extends Activity {
     settings.setAllowFileAccess(false);
     settings.setSupportZoom(false);
     settings.setTextZoom(100);
+    settings.setMediaPlaybackRequiresUserGesture(false);
     game.setWebViewClient(new WebViewClient() {
+      @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+        final String path = request.getUrl().getPath();
+        if (!HOST.equals(request.getUrl().getHost()) || path == null
+            || !path.matches("/(?:[a-z0-9_-]+/)*[a-z0-9_-]+[.](?:html|js|webp|ogg)")) {
+          return new WebResourceResponse("text/plain", "UTF-8", 404, "Not Found", java.util.Collections.emptyMap(), null);
+        }
+        try {
+          final InputStream file = getAssets().open(path.substring(1));
+          final String mime = path.endsWith(".html") ? "text/html"
+              : path.endsWith(".js") ? "application/javascript"
+              : path.endsWith(".ogg") ? "audio/ogg" : "image/webp";
+          return new WebResourceResponse(mime, path.endsWith(".html") || path.endsWith(".js") ? "UTF-8" : null, file);
+        } catch (IOException ignored) {
+          return new WebResourceResponse("text/plain", "UTF-8", 404, "Not Found", java.util.Collections.emptyMap(), null);
+        }
+      }
       @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
         return !ENTRY.equals(request.getUrl().toString());
       }

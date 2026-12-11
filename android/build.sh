@@ -3,9 +3,9 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
-platform="${ANDROID_PLATFORM_JAR:-${sdk:+$sdk/platforms/android-35/android.jar}}"
-bt="${ANDROID_BUILD_TOOLS_DIR:-${sdk:+$sdk/build-tools/35.0.0}}"
-[[ -f "$platform" && -x "$bt/aapt2" ]] || { echo 'Set ANDROID_HOME to an SDK with Android 35 and Build Tools 35.0.0.' >&2; exit 1; }
+platform="${ANDROID_PLATFORM_JAR:-${sdk:+$sdk/platforms/android-36/android.jar}}"
+bt="${ANDROID_BUILD_TOOLS_DIR:-${sdk:+$sdk/build-tools/36.0.0}}"
+[[ -f "$platform" && -x "$bt/aapt2" ]] || { echo 'Set ANDROID_HOME to an SDK with Android 36 and Build Tools 36.0.0.' >&2; exit 1; }
 out="${BELLWAKE_OUT:-$root/build}"
 mkdir -p "$out/classes" "$out/dex"
 rm -f "$out/unsigned.apk" "$out/aligned.apk"

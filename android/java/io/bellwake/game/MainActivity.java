@@ -2,6 +2,7 @@ package io.bellwake.game;
 
 import android.app.Activity;
 import android.os.Bundle;
+import android.window.OnBackInvokedDispatcher;
 import android.graphics.Color;
 import android.view.View;
 import android.view.WindowInsets;
@@ -35,15 +36,16 @@ public final class MainActivity extends Activity {
       @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
         final String path = request.getUrl().getPath();
         if (!HOST.equals(request.getUrl().getHost()) || path == null
-            || !path.matches("/(?:[a-z0-9_-]+/)*[a-z0-9_-]+[.](?:html|js|webp|ogg)")) {
+            || !path.matches("/(?:[a-z0-9_-]+/)*[a-z0-9_-]+[.](?:html|js|css|webp|jpg|ogg)")) {
           return new WebResourceResponse("text/plain", "UTF-8", 404, "Not Found", java.util.Collections.emptyMap(), null);
         }
         try {
           final InputStream file = getAssets().open(path.substring(1));
           final String mime = path.endsWith(".html") ? "text/html"
               : path.endsWith(".js") ? "application/javascript"
-              : path.endsWith(".ogg") ? "audio/ogg" : "image/webp";
-          return new WebResourceResponse(mime, path.endsWith(".html") || path.endsWith(".js") ? "UTF-8" : null, file);
+              : path.endsWith(".css") ? "text/css"
+              : path.endsWith(".ogg") ? "audio/ogg" : path.endsWith(".jpg") ? "image/jpeg" : "image/webp";
+          return new WebResourceResponse(mime, path.endsWith(".html") || path.endsWith(".js") || path.endsWith(".css") ? "UTF-8" : null, file);
         } catch (IOException ignored) {
           return new WebResourceResponse("text/plain", "UTF-8", 404, "Not Found", java.util.Collections.emptyMap(), null);
         }
@@ -55,7 +57,12 @@ public final class MainActivity extends Activity {
     setContentView(game);
     immersive();
     game.loadUrl(ENTRY);
+    if (android.os.Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::gameBack);
   }
+  private void gameBack() {
+    game.evaluateJavascript("typeof backInGame === 'function' && backInGame()", value -> { if (!"true".equals(value)) finish(); });
+  }
+  @Override public void onBackPressed() { gameBack(); }
   private void immersive() {
     if (android.os.Build.VERSION.SDK_INT >= 30) {
       WindowInsetsController c = getWindow().getInsetsController();

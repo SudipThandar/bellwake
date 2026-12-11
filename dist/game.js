@@ -4,50 +4,66 @@ const motionReduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced
 const backdrop=new Image(), keep=new Image(), grove=new Image(), dawn=new Image(); backdrop.src='belfry.webp';keep.src='keep.webp';grove.src='grove.webp';dawn.src='dawn.webp';
 const rooms=[
  {name:'I  /  THE TIDEGATE',sky:'#70c7ce', stone:'#263d46', spawn:95,floor:[[0,540,1120,95]], pads:[[244,448,155,25],[488,367,135,28],[710,441,164,26]], mobs:[['wisp',525,499],['gargoyle',872,540]], bench:126, gem:[556,325], text:'A kingdom drowned. Its bells forgot to stop.'},
- {name:'II  /  ABBEY OF THE LOST TIDE',sky:'#92b5d6',stone:'#28354f',spawn:98,floor:[[0,540,1120,95]],pads:[[244,450,145,24],[425,357,156,25],[636,427,129,25],[846,464,132,24]],mobs:[['gargoyle',350,540],['wisp',650,412],['gargoyle',885,540]],bench:126, gem:[916,423],altar:[500,321],text:'Climb to the relic. It will carry you across the breach.'},
- {name:'III  /  THE BROKEN CAUSEWAY',sky:'#93a4b9',stone:'#273749',spawn:70,floor:[[0,540,420,95],[620,540,500,95]],pads:[[122,425,143,23],[730,447,143,23],[900,363,130,25]],mobs:[['wisp',719,415],['gargoyle',957,540]],bench:88,gem:[958,324],text:'Dash across the breach before the tide takes you.'},
- {name:'IV  /  THE ROOTBOUND GATE',sky:'#b4c89e',stone:'#3d5143',spawn:100,floor:[[0,540,1120,95]],pads:[[177,451,180,23],[392,400,142,24],[890,444,117,23]],mobs:[['wisp',345,413],['sentinel',715,540]],bench:104,gem:[465,361],text:'The gate opens when the Rootbound Knight falls.'},
- {name:'V  /  THE BELL DRAGON’S KEEP',sky:'#b48b7d',stone:'#3a3346',spawn:83,floor:[[0,540,1120,95]],pads:[],mobs:[],bench:112, text:'Watch Vesper’s mouth. Dash through the fire, then counter.'},
- {name:'VI  /  THE FIRST DAWN',sky:'#e4af89',stone:'#484251',spawn:90,floor:[[0,540,1120,95]],pads:[[214,455,165,23],[414,375,210,23],[697,445,177,23]],mobs:[],bench:106,gem:[515,330],text:'The tide is turning. Carry the lantern to the far tower.'}
+ {name:'III  /  ABBEY OF THE LOST TIDE',sky:'#92b5d6',stone:'#28354f',spawn:98,floor:[[0,540,1120,95]],pads:[[244,450,145,24],[425,357,156,25],[636,427,129,25],[846,464,132,24]],mobs:[['gargoyle',350,540],['wisp',650,412],['gargoyle',885,540]],bench:126, gem:[916,423],altar:[500,321],text:'Climb to the relic. It will carry you across the breach.'},
+ {name:'V  /  THE BROKEN CAUSEWAY',sky:'#93a4b9',stone:'#273749',spawn:70,floor:[[0,540,420,95],[620,540,500,95]],pads:[[122,425,143,23],[730,447,143,23],[900,363,130,25]],mobs:[['wisp',719,415],['gargoyle',957,540]],bench:88,gem:[958,324],text:'Dash across the breach before the tide takes you.'},
+ {name:'VII  /  THE ROOTBOUND GATE',sky:'#b4c89e',stone:'#3d5143',spawn:100,floor:[[0,540,1120,95]],pads:[[177,451,180,23],[392,400,142,24],[890,444,117,23]],mobs:[['wisp',345,413],['sentinel',715,540]],bench:104,gem:[465,361],text:'The gate opens when the Rootbound Knight falls.'},
+ {name:'X  /  THE BELL DRAGON’S KEEP',sky:'#b48b7d',stone:'#3a3346',spawn:83,floor:[[0,540,1120,95]],pads:[],mobs:[],bench:112, text:'Watch Vesper’s mouth. Dash through the fire, then counter.'},
+ {name:'XII  /  THE FIRST DAWN',sky:'#e4af89',stone:'#484251',spawn:90,floor:[[0,540,1120,95]],pads:[[214,455,165,23],[414,375,210,23],[697,445,177,23]],mobs:[],bench:106,gem:[515,330],text:'The tide is turning. Carry the lantern to the far tower.'},
+ {name:'II  /  THE LANTERN CRYPT',sky:'#92a8d0',stone:'#283047',spawn:82,floor:[[0,540,1120,95]],pads:[[172,453,145,23],[372,370,154,24],[582,432,152,24],[829,390,149,25]],mobs:[['wisp',331,418],['gargoyle',567,540],['wisp',884,382]],bench:98,gem:[896,354],heart:[651,400],text:'Learn the rhythm of the wisps. Lanterns mark a safe place to rest.'},
+ {name:'IV  /  THE MIRROR SLUICE',sky:'#92c7b7',stone:'#253f42',spawn:86,floor:[[0,540,1120,95]],pads:[[226,442,132,24],[425,426,154,24],[622,452,114,22],[860,418,154,25]],hazards:[[349,493],[737,847]],mobs:[['gargoyle',553,540],['wisp',790,411]],bench:114,gem:[944,381],text:'Leap the iron teeth. The still water is not a safe landing.'},
+ {name:'VI  /  THE SALTWORKS',sky:'#abc9d1',stone:'#3b5260',spawn:90,floor:[[0,540,1120,95]],pads:[[208,450,147,24],[422,378,145,24],[857,459,172,24]],mobs:[['gargoyle',305,540],['captain',768,540]],bench:105,gem:[491,343],heart:[953,429],text:'The Saltbound Captain blocks the eastern arch.'},
+ {name:'VIII  /  PILGRIMS’ STAIR',sky:'#b7c7d4',stone:'#475167',spawn:104,floor:[[0,540,1120,95]],pads:[[181,452,173,24],[385,368,157,24],[576,296,151,24],[793,256,134,24],[927,368,122,24]],mobs:[['wisp',443,356],['wisp',844,237]],bench:120,gem:[847,215],relic:[651,263],text:'Climb the stair and recover the Wind Rune: a second jump.'},
+ {name:'IX  /  THE DROWNED ARCHIVE',sky:'#c0a2b7',stone:'#41354b',spawn:110,floor:[[0,540,1120,95]],pads:[[231,462,139,24],[446,396,163,24],[698,437,141,24],[930,388,135,24]],mobs:[['wisp',364,417],['archivist',749,540]],bench:107,gem:[992,347],heart:[521,362],text:'The Archivist casts low and high. Watch the spell before you jump.'},
+ {name:'XI  /  THE LAST BELL',sky:'#b9a4aa',stone:'#4b424a',spawn:86,floor:[[0,540,370,95],[523,540,237,95],[912,540,208,95]],pads:[[219,433,114,23],[424,408,83,21],[661,438,105,24],[817,389,68,21],[952,445,93,24]],mobs:[['wisp',602,440],['wisp',1009,423]],bench:101,gem:[851,351],text:'Cross the broken roof: second jump, then air dash.'}
 ];
-const keys=new Set(), taps=new Set(); const touchKeys=new Map(); const moves=['ArrowLeft','ArrowRight','KeyA','KeyD','Space','KeyZ','KeyX','ShiftLeft','KeyE','Escape'];
+const order=[0,6,1,7,2,8,3,9,10,4,11,5];
+const sealTotal=rooms.filter(r=>r.gem).length;
+const heals=new Set(),visited=new Set([0]),keys=new Set(),taps=new Set(),touchKeys=new Map();
+const moves=["KeyM","ArrowLeft","ArrowRight","KeyA","KeyD","Space","KeyZ","KeyX","ShiftLeft","KeyE","Escape"];
 const BOSS_ROOM=4, LAST_ROOM=5, SAVE_KEY="bellwake-save-02";
 let movementSound=0, dashGhosts=[], hitstop=0, pulse=0;
-let active=false, won=false, paused=false, unlocked=false, knightDown=false, dragonDown=false, room=0, cp=0, t=0, tick=0, cameraKick=0, flash=0, banner=0, toast='', toastT=0, timeMs=0, parts=[], enemies=[], fire=[], boss=null, gems=new Set(), deathCount=0, mute=false, strikeSeq=0;
-const p={x:95,y:540,vx:0,vy:0,face:1,hp:5,ground:true,coyote:0,jb:0, dash:0,dc:0,slash:0,sc:0,inv:0,usedAir:false,heldJump:0};
+let active=false, won=false, paused=false, unlocked=false, knightDown=false, dragonDown=false, captainDown=false, archiveDown=false, windRune=false, room=0, cp=0, t=0, tick=0, cameraKick=0, flash=0, banner=0, toast='', toastT=0, timeMs=0, parts=[], enemies=[], fire=[], boss=null, gems=new Set(), deathCount=0, mute=false, strikeSeq=0;
+const p={x:95,y:540,vx:0,vy:0,face:1,hp:5,ground:true,coyote:0,jb:0, dash:0,dc:0,slash:0,sc:0,inv:0,usedAir:false,heldJump:0,airJump:false};
 const rnd=(s)=>{let n=Math.sin(s*129.13+27.48)*43758.5453;return n-Math.floor(n)};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), approach=(v,g,a)=>v<g?Math.min(v+a,g):Math.max(v-a,g);
 const down=(...k)=>k.some(x=>keys.has(x)), tap=(...k)=>k.some(x=>taps.has(x));
 function give(s){toast=s;toastT=2.75}
 function bell(){effect('rest',.62)}
 function startAudio(){audioKick()}
-function readSave(){try{let v=JSON.parse(localStorage.getItem(SAVE_KEY));return v?.version===2&&Number.isInteger(v.room)&&v.room>=0&&v.room<=LAST_ROOM?v:null}catch{return null}}
-function saveRun(){try{localStorage.setItem(SAVE_KEY,JSON.stringify({version:2,room:cp,air:unlocked,knight:knightDown,dragon:dragonDown,seals:[...gems],falls:deathCount}))}catch{}}
+function readSave(){try{let v=JSON.parse(localStorage.getItem(SAVE_KEY));return v?.version===2&&Number.isInteger(v.room)&&v.room>=0&&v.room<rooms.length?v:null}catch{return null}}
+function saveRun(){try{localStorage.setItem(SAVE_KEY,JSON.stringify({version:2,room:cp,air:unlocked,knight:knightDown,dragon:dragonDown,captain:captainDown,archive:archiveDown,wind:windRune,seals:[...gems],heals:[...heals],seen:[...visited],falls:deathCount}))}catch{}}
 let menu='start';
 function overlay(mode){
  menu=mode;
- const data={start:['An offline fantasy adventure','Bellwake','THE DROWNED BELFRY','You are Wick, the last lantern courier. Carry a spark through the drowned kingdom.','New game'],pause:['The tide will wait','Paused','THE DROWNED BELFRY','Rest at a lantern to save your progress.','Resume'],win:['The last bell is silent','Bellwake','THE DAWN RETURNS','Wick brought the light home. Tide seals: '+gems.size+' / 5 · Falls: '+deathCount+'.','Play again']};
+ const data={start:['An offline fantasy adventure','Bellwake','THE DROWNED BELFRY','You are Wick, the last lantern courier. Carry a spark through the drowned kingdom.','New game'],pause:['The tide will wait','Paused','THE DROWNED BELFRY','Rest at a lantern to save your progress.','Resume'],win:['The last bell is silent','Bellwake','THE DAWN RETURNS','Wick brought the light home. Tide seals: '+gems.size+' / '+sealTotal+' · Falls: '+deathCount+'.','Play again']};
  ['eyebrow','title','sub','desc','start'].forEach((id,i)=>$(id).textContent=data[mode][i]);
  $('resumeSave').hidden=mode!=='start'||!readSave();$('controls').hidden=mode==='win';$('quit').hidden=mode!=='pause';$('overlay').hidden=false;$('stage').classList.remove('play');
 }
 function play(){ $('overlay').hidden=true;$('stage').classList.add('play');active=true;paused=false;mixMusic(room); }
-function reset(){won=false;unlocked=false;knightDown=false;dragonDown=false;cp=0;deathCount=0;gems.clear();p.hp=5;loadRoom(0,95);saveRun();play();}
+function reset(){won=false;unlocked=false;knightDown=false;dragonDown=false;captainDown=false;archiveDown=false;windRune=false;cp=0;deathCount=0;gems.clear();heals.clear();visited.clear();visited.add(0);p.hp=5;loadRoom(0,95);saveRun();play();}
 $('start').onclick=()=>{startAudio();if(menu==='pause'){play()}else if(menu==='start'&&readSave()&&$('start').dataset.confirm!=='yes'){$('start').dataset.confirm='yes';$('start').textContent='Overwrite save?';return}else{$('start').dataset.confirm='';reset()}bell()};
-$('resumeSave').onclick=()=>{const v=readSave();if(!v)return;startAudio();won=false;cp=v.room;unlocked=!!v.air;knightDown=!!v.knight;dragonDown=!!v.dragon;gems=new Set(v.seals.filter(n=>Number.isInteger(n)&&n>=0&&n<=LAST_ROOM));deathCount=v.falls||0;p.hp=5;loadRoom(cp,rooms[cp].bench);play();bell()};
+$('resumeSave').onclick=()=>{const v=readSave();if(!v)return;startAudio();won=false;cp=v.room;unlocked=!!v.air;knightDown=!!v.knight;dragonDown=!!v.dragon;captainDown=!!v.captain;archiveDown=!!v.archive;windRune=!!v.wind;gems=new Set((v.seals||[]).filter(n=>Number.isInteger(n)&&n>=0&&n<rooms.length));for(const n of v.heals||[])heals.add(n);for(const n of v.seen||[])visited.add(n);deathCount=v.falls||0;p.hp=5;loadRoom(cp,rooms[cp].bench);play();bell()};
 $('quit').onclick=()=>{active=false;paused=false;keys.clear();taps.clear();$('start').dataset.confirm='';mixMusic(0);overlay('start')};
 $('controls').onclick=()=>{$('help').hidden=!$('help').hidden};
 $('mute').onclick=()=>{mute=!mute;$('mute').textContent=mute?'Sound off':'Sound on';if(!mute){startAudio();mixMusic(room);bell(170)}else tracks.forEach(a=>a.pause())};
 function pause(){if(active&&!won){paused=!paused;if(paused){tracks.forEach(a=>{a.volume=.16});keys.clear();taps.clear();overlay('pause')}else play()}}
 $("pause").onclick=pause;window.addEventListener("visibilitychange",()=>{if(d.hidden&&active&&!paused&&!won)pause()});
-window.addEventListener('keydown',e=>{if(moves.includes(e.code)&&!(e.code==='Space'&&e.target.tagName==='BUTTON'&&e.target!==$('mute')))e.preventDefault();if(e.code==='Escape'&&!e.repeat){pause();return}if(!e.repeat)taps.add(e.code);keys.add(e.code);});
+window.addEventListener('keydown',e=>{
+ if(e.code==='Escape'&&!e.repeat){e.preventDefault();backInGame();return}
+ const form=['INPUT','TEXTAREA','SELECT'].includes(e.target?.tagName);
+ if(form)return;
+ if(e.code==='KeyM'&&!e.repeat){e.preventDefault();showPane('journey');return}
+ if(moves.includes(e.code)&&!(e.code==='Space'&&e.target?.tagName==='BUTTON'&&e.target!==$('mute')))e.preventDefault();
+ if(!e.repeat)taps.add(e.code);keys.add(e.code);
+});
 window.addEventListener('keyup',e=>keys.delete(e.code));
 window.addEventListener('blur',()=>{keys.clear();taps.clear();touchKeys.clear();for(const b of d.querySelectorAll('[data-key]'))b.classList.remove('pressed')});
 for(const b of d.querySelectorAll('[data-key]')){
  const k=b.dataset.key;b.onpointerdown=e=>{e.preventDefault();if(b.setPointerCapture)try{b.setPointerCapture(e.pointerId)}catch{};touchKeys.set(e.pointerId,k);taps.add(k);keys.add(k);b.classList.add('pressed')};b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>{touchKeys.delete(e.pointerId);if(![...touchKeys.values()].includes(k)){keys.delete(k);b.classList.remove('pressed')}};
 }
 function loadRoom(n,x){
- room=n;const r=rooms[n];p.heldJump=0;hitstop=0;p.x=x??r.spawn;p.y=540;p.vx=p.vy=0;p.ground=true;p.dash=p.dc=p.slash=p.sc=p.jb=0;p.coyote=.10;p.usedAir=false;p.inv=.5;
- enemies=r.mobs.filter(([kind])=>kind!=='sentinel'||!knightDown).map(([kind,x,y])=>({kind,x,y,ox:x,oy:y,hp:kind==='sentinel'?8:kind==='wisp'?2:3,wind:0,lock:0,face:-1,hit:0,last:-1,vx:0,phase:rnd(x)*6}));
+ room=n;visited.add(n);const r=rooms[n];p.heldJump=0;p.airJump=false;hitstop=0;p.x=x??r.spawn;p.y=540;p.vx=p.vy=0;p.ground=true;p.dash=p.dc=p.slash=p.sc=p.jb=0;p.coyote=.10;p.usedAir=false;p.inv=.5;
+ enemies=r.mobs.filter(([kind])=>!(kind==='sentinel'&&knightDown)&&!(kind==='captain'&&captainDown)&&!(kind==='archivist'&&archiveDown)).map(([kind,x,y])=>({kind,x,y,ox:x,oy:y,hp:kind==='archivist'?10:kind==='captain'?9:kind==='sentinel'?8:kind==='wisp'?2:3,wind:0,lock:0,face:-1,hit:0,last:-1,vx:0,phase:rnd(x)*6}));
  boss=n===BOSS_ROOM&&!dragonDown?{x:854,y:540,hp:18,max:18,face:-1,state:'idle',timer:.85,step:0,hit:0,last:-1,awake:false}:null;fire=[];parts=[];dashGhosts=[];banner=3.2;give(r.text);mixMusic(n);
 }
 function burst(x,y,n,color,s=1){if(parts.length>240)parts.splice(0,parts.length-240);for(let i=0;i<n;i++){const a=Math.random()*6.283, v=(35+Math.random()*235)*s;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.25+Math.random()*.55,max:.8,color,r:1+Math.random()*3});}}
@@ -67,9 +83,12 @@ function update(dt){
  if(hitstop>0){hitstop-=dt;if(!tap('KeyX','ShiftLeft','Space','KeyZ'))return}for(const k of ['dc','dash','slash','sc','inv','jb','coyote'])p[k]=Math.max(0,p[k]-dt);
  cameraKick=Math.max(0,cameraKick-dt*35);flash=Math.max(0,flash-dt);banner=Math.max(0,banner-dt);toastT=Math.max(0,toastT-dt);
  const r=rooms[room],axis=(down('ArrowRight','KeyD')?1:0)-(down('ArrowLeft','KeyA')?1:0);
- if(p.ground){p.coyote=.107;if(!p.dash)p.usedAir=false}
+ if(p.ground){p.coyote=.107;p.airJump=false;if(!p.dash)p.usedAir=false}
  if(tap('Space')){p.jb=.17;p.heldJump=.18;}
  if(p.jb>0&&p.coyote>0&&p.dash===0){p.vy=-551;p.ground=false;p.jb=p.coyote=0;effect('jump');burst(p.x,p.y,7,'#70adb8',.55)}
+ else if(p.jb>0&&windRune&&!p.ground&&!p.airJump&&!p.dash&&!p.coyote){
+  p.airJump=true;p.vy=-515;p.jb=0;effect('wing');burst(p.x,p.y+2,22,'#cbf0f2',.65);
+ }
  if(tap('KeyZ')&&!p.sc){p.slash=.23;p.sc=.29;strikeSeq++;effect('slash')}
  if(tap('KeyX','ShiftLeft')&&!p.dc&&((p.ground||p.coyote>.03)||(unlocked&&!p.usedAir))){
   if(axis)p.face=axis;p.dash=.235;p.dc=.46;p.usedAir=true;p.vy=0;pulse=.22;
@@ -83,22 +102,34 @@ function update(dt){
  if(room===LAST_ROOM&&p.x>1035&&!won){won=true;effect('victory');burst(p.x,p.y-55,75,'#ffe2a0',1.3);saveRun();window.setTimeout(()=>overlay('win'),1100);return;}
  
  if(p.y>660){respawn();return}
- if(p.x>W+5){if(room<rooms.length-1&&(room!==3||knightDown)&&(room!==BOSS_ROOM||dragonDown)){loadRoom(room+1,18);return}p.x=W-14;p.vx=0;if(!won)give(room===3?'Defeat the Rootbound Knight to open the gate.':'The dragon still guards the bell.');}
- if(p.x<-5){if(room>0&&!(boss&&boss.awake&&boss.hp>0)){loadRoom(room-1,W-19);return}p.x=13}
+ if(p.ground&&r.hazards?.some(([from,to])=>p.x>from&&p.x<to))damage(p.x-10);
+ const routeIndex=order.indexOf(room);
+ if(p.x>W+5){
+  const block=room===3&&!knightDown?'Defeat the Rootbound Knight to open the gate.':room===8&&!captainDown?'The Saltbound Captain blocks the arch.':room===9&&!windRune?'Climb the stair and take the Wind Rune.':room===10&&!archiveDown?'Defeat the Drowned Archivist to open the Keep.':room===BOSS_ROOM&&!dragonDown?'Vesper still guards the bell.':'';
+  if(routeIndex>=0&&routeIndex<order.length-1&&!block){loadRoom(order[routeIndex+1],18);return}p.x=W-14;p.vx=0;if(block)give(block);
+ }
+ if(p.x<-5){if(routeIndex>0&&!(boss&&boss.awake&&boss.hp>0)){loadRoom(order[routeIndex-1],W-19);return}p.x=13}
  if(tap('KeyE')&&Math.abs(p.x-r.bench)<72&&Math.abs(p.y-540)<45&&!(boss?.awake&&boss.hp>0)){cp=room;p.hp=5;saveRun();give('Lantern lit  •  Health restored  •  Progress saved');effect('rest');burst(r.bench,489,16,'#ffda9a',.6)}
  if(r.altar&&!unlocked&&Math.hypot(p.x-r.altar[0],p.y-26-r.altar[1])<46){unlocked=true;saveRun();give('TIDE SIGIL  •  You can now dash in the air');burst(...r.altar,45,'#9ee6e0',1.35);effect('sigil')}
- if(r.gem&&!gems.has(room)&&Math.hypot(p.x-r.gem[0],p.y-25-r.gem[1])<36){gems.add(room);saveRun();give('Tide seal recovered  ·  '+gems.size+' / 5');burst(...r.gem,22,'#f3c780');effect('seal')}
+ if(r.relic&&!windRune&&Math.hypot(p.x-r.relic[0],p.y-27-r.relic[1])<47){windRune=true;saveRun();give('WIND RUNE  •  Jump again in the air');effect('wing');burst(...r.relic,43,'#ffe3a6',1.35)}
+ if(r.heart&&!heals.has(room)&&p.hp<5&&Math.hypot(p.x-r.heart[0],p.y-25-r.heart[1])<37){heals.add(room);p.hp=Math.min(5,p.hp+2);saveRun();give('Ember flask  •  Restored two health');effect('rest');burst(...r.heart,26,'#f4a26d',.72)}
+ if(r.gem&&!gems.has(room)&&Math.hypot(p.x-r.gem[0],p.y-25-r.gem[1])<36){gems.add(room);saveRun();give('Tide seal recovered  ·  '+gems.size+' / '+sealTotal);burst(...r.gem,22,'#f3c780');effect('seal')}
  for(const a of enemies){
   if(a.hp<=0)continue;a.hit=Math.max(0,a.hit-dt);a.phase+=dt;
-  if(a.kind==='sentinel'){
+  if(a.kind==='archivist'){
+   const previous=a.wind;a.lock=Math.max(0,a.lock-dt);a.wind=Math.max(0,a.wind-dt);
+   if(Math.abs(p.x-a.x)<360&&!a.lock){a.lock=2.25;a.wind=.72;a.face=Math.sign(p.x-a.x)||1;effect('tell',.68)}
+   if(previous>0&&!a.wind){for(let j=0;j<2;j++)fire.push({x:a.x+a.face*64,y:512-j*56,vx:a.face*(345+j*33),vy:0,life:2.4,spell:true});effect('spell')}
+   if(!a.wind&&a.lock<1.15)a.x=approach(a.x,clamp(p.x-a.face*182,475,970),79*dt);
+  }else if(a.kind==='sentinel'||a.kind==='captain'){
    a.lock=Math.max(0,a.lock-dt);a.wind=Math.max(0,a.wind-dt);
-   if(Math.abs(p.x-a.x)<285&&!a.lock){a.lock=1.95;a.wind=.64;a.face=Math.sign(p.x-a.x)||1;effect('tell',.65)}
-   if(a.lock>1.0&&!a.wind){a.x=clamp(a.x+a.face*455*dt,270,1010);if(Math.floor(tick*120)%7===0)burst(a.x,a.y-8,3,'#d1a777',.55)}
+   if(Math.abs(p.x-a.x)<285&&!a.lock){a.lock=a.kind==='captain'?1.75:1.95;a.wind=a.kind==='captain'?.54:.64;a.face=Math.sign(p.x-a.x)||1;effect('tell',.65)}
+   if(a.lock>1.0&&!a.wind){a.x=clamp(a.x+a.face*(a.kind==='captain'?518:455)*dt,270,1010);if(Math.floor(tick*120)%7===0)burst(a.x,a.y-8,3,'#d1a777',.55)}
    else if(!a.wind)a.x=approach(a.x,clamp(p.x-a.face*100,430,940),80*dt);
   }else if(a.kind==='wisp'){a.x=a.ox+Math.sin(a.phase*1.6)*56;a.y=a.oy+Math.sin(a.phase*2.5)*25}
   else{const s=Math.sign(p.x-a.x);a.face=s||a.face;const target=Math.abs(p.x-a.x)<195&&Math.abs(p.y-a.y)<76?s*88:Math.sign(a.ox-a.x)*32;a.vx=approach(a.vx,target,450*dt);a.x=clamp(a.x+a.vx*dt,a.ox-102,a.ox+102)}
-  if(canSlash(a.x,a.y,a.kind==='sentinel'?43:22,a.kind==='sentinel'?77:44)&&a.last!==strikeSeq){a.last=strikeSeq;a.hp--;a.hit=.17;a.ox=clamp(a.ox+p.face*9,93,W-90);cameraKick=6;hitstop=.031;burst(a.x,a.y-22,a.hp?16:29,'#f6b36f');effect(a.hp?'hit':'break');if(!a.hp&&a.kind==='sentinel'){knightDown=true;saveRun();give('The Rootbound Gate opens.');effect('sigil');}}
-  if(a.hp>0&&Math.abs(p.x-a.x)<(a.kind==='sentinel'?47:a.kind==='wisp'?25:31)&&p.y>a.y-(a.kind==='sentinel'?71:40)&&p.y-42<a.y)damage(a.x);
+  if(canSlash(a.x,a.y,['captain','archivist','sentinel'].includes(a.kind)?44:22,['captain','archivist','sentinel'].includes(a.kind)?88:44)&&a.last!==strikeSeq){a.last=strikeSeq;a.hp--;a.hit=.17;a.ox=clamp(a.ox+p.face*9,93,W-90);cameraKick=6;hitstop=.031;burst(a.x,a.y-22,a.hp?16:29,'#f6b36f');effect(a.hp?'hit':'break');if(!a.hp&&['captain','archivist','sentinel'].includes(a.kind)){if(a.kind==='sentinel')knightDown=true;if(a.kind==='captain')captainDown=true;if(a.kind==='archivist')archiveDown=true;saveRun();give('The ward breaks. The road east is open.');effect('sigil');}}
+  if(a.hp>0&&Math.abs(p.x-a.x)<(['captain','archivist','sentinel'].includes(a.kind)?47:a.kind==='wisp'?25:31)&&p.y>a.y-(['captain','archivist','sentinel'].includes(a.kind)?77:40)&&p.y-42<a.y)damage(a.x);
  }
  if(boss&&!won){
   const b=boss;b.hit=Math.max(0,b.hit-dt);
@@ -121,6 +152,7 @@ function oval(x,y,rx,ry,color){c.beginPath();c.ellipse(x,y,rx,ry,0,0,6.283);c.fi
 function line(x,y,a,b,color,w=1){c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.strokeStyle=color;c.lineWidth=w;c.stroke()}
 function glow(x,y,r,color){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'transparent');c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)}
 function back(r){
+ if(typeof paintedBack==="function"&&paintedBack(r))return;
  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#08121d');g.addColorStop(.53,r.stone);g.addColorStop(1,'#0b1721');c.fillStyle=g;c.fillRect(0,0,W,H);
  const candidate=[backdrop,backdrop,backdrop,grove,keep,dawn][room];const bg=candidate.complete&&candidate.naturalWidth?candidate:backdrop;
  if(bg.complete&&bg.naturalWidth){
@@ -137,6 +169,7 @@ function plant(x,y,sz,seed,lit=false){
  for(let j=1;j<5;j++){const f=j/5,px=x+a*f*f, py=y-bh*f;path([[px,py],[px+((j%2)*2-1)*sz*.17,py-sz*.11],[px+((j%2)*2-1)*sz*.12,py+1]],lit?'#587577':'#294653');}}
 }
 function platforms(r){
+ if(typeof paintPlatforms==="function"&&paintPlatforms(r))return;
  for(const [x,y,w,h] of [...r.floor,...r.pads]){
   const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,r.stone);g.addColorStop(.4,'#172633');g.addColorStop(1,'#090f19');
   const shape=[[x,y+3],[x+7,y],[x+w-8,y],[x+w,y+5],[x+w-9,y+h-4],[x+w-36,y+h],[x+20,y+h-2],[x+5,y+h-8]];
@@ -149,11 +182,14 @@ function platforms(r){
 function interact(r){
  const x=r.bench;line(x-19,531,x+23,531,'#797269',3);line(x-12,531,x-14,540,'#374b51',3);line(x+14,531,x+16,540,'#374b51',3);line(x,531,x,472,'#61787b',2);line(x,472,x+13,470,'#61787b',2);
  glow(x+13,479,68,'#efad5f36');path([[x+8,473],[x+18,473],[x+21,478],[x+17,487],[x+9,487],[x+5,478]],'#ffc072','#28252a',2);oval(x+13,480,2,5,'#fff2bb');
+ if(r.heart&&!heals.has(room))crystal(...r.heart,'#f9a475',false);
+ if(r.relic&&!windRune)crystal(...r.relic,'#f4d694',true);
  if(r.gem&&!gems.has(room))crystal(...r.gem,'#f5ca84',false);
  if(r.altar){line(r.altar[0]-15,357,r.altar[0]+15,357,'#99b7bc',3);if(!unlocked)crystal(...r.altar,'#b4fff3',true)}
 }
 function crystal(x,y,col,big){y+=Math.sin(t*3)*5;const s=big?16:9;glow(x,y,s*6,col+'48');c.save();c.translate(x,y);c.rotate(t*.35);path([[0,-s],[s*.7,0],[0,s],[-s*.7,0]],'#2a4656',col,2);path([[0,-s],[s*.7,0],[0,s],[2,0]],col+'95');oval(0,0,2.2,2.2,'#fff9dd');c.restore();}
 function courier(x,y,face,alpha=1,echo=false){
+ if(typeof paintCourier==="function"&&paintCourier(x,y,face,alpha,echo))return;
  c.save();c.translate(x,y);c.scale(face,1);c.globalAlpha=alpha;
  const stride=echo?0:clamp(Math.abs(p.vx)/280,0,1)*Math.sin(t*19), bob=p.ground?Math.abs(stride)*2:2;
  if(!echo)oval(0,1,21,3,'#04081188');
@@ -177,15 +213,15 @@ function player(){
  const a=p.inv>.22&&Math.floor(t*19)%2===0?.57:1;
  courier(p.x,p.y,p.face,a);
  c.save();c.translate(p.x,p.y);c.scale(p.face,1);c.globalAlpha=a;
- if(p.slash){const f=clamp((.23-p.slash)/.23,0,1);c.save();c.translate(6,-27);c.rotate(-1.35+f*2.19);line(-3,0,45,0,'#0c1721',5);line(5,0,49,0,'#ffe9c0',2.6);line(7,-5,7,5,'#ac805b',3);c.restore();
+ if(p.slash){const f=clamp((.23-p.slash)/.23,0,1);c.save();c.translate(6,-27);c.rotate(-1.35+f*2.19);if(typeof hasArt!=='function'||!hasArt('courier')){line(-3,0,45,0,'#0c1721',5);line(5,0,49,0,'#ffe9c0',2.6);line(7,-5,7,5,'#ac805b',3);}c.restore();
   c.globalCompositeOperation='screen';glow(48,-28,64,'#fbac5140');c.globalAlpha=Math.min(1,p.slash*8);
   const arc=c.createLinearGradient(2,-66,100,-18);arc.addColorStop(0,'#b1655e11');arc.addColorStop(.42,'#ffe7b2');arc.addColorStop(1,'#ed94573b');
   c.beginPath();c.ellipse(16,-28,79,48,-.12,-1.22,1.18);c.strokeStyle=arc;c.lineWidth=7;c.stroke();c.beginPath();c.ellipse(17,-28,84,52,-.12,-.99,.65);c.strokeStyle='#fff4ce';c.lineWidth=1.8;c.stroke();
- }else{line(10,-20,-7,-3,'#b5cfcd',2.6)}
+ }else if(typeof hasArt!=='function'||!hasArt('courier')){line(10,-20,-7,-3,'#b5cfcd',2.6)}
  c.restore();
 }
 function monster(a){
- if(a.hp<=0)return;c.save();c.translate(a.x,a.y);c.scale(a.face||1,1);
+ if(a.hp<=0)return;if(typeof paintCreature==='function'&&paintCreature(a))return;c.save();c.translate(a.x,a.y);c.scale(a.face||1,1);
  if(a.kind==='sentinel'){
   oval(-1,1,57,6,'#060c15c8');const bob=Math.sin(t*5)*2;
   path([[-30,-58],[-49,-33],[-37,-12],[-21,-3],[-16,-26],[16,-24],[21,-1],[39,-1],[38,-43],[29,-62]],a.hit?'#f8d5a4':'#40534e','#101e24',3.3);
@@ -207,7 +243,7 @@ function monster(a){
  }c.restore()
 }
 function dragon(b){
- if(!b||!b.hp)return;const f=b.face;
+ if(!b||!b.hp)return;if(typeof paintDragon==='function'&&paintDragon(b))return;const f=b.face;
  c.save();c.translate(b.x,b.y);c.scale(f,1);
  oval(-12,3,101,7,'#02070dc9');const breath=b.state==='tell', wing=Math.sin(t*3.1)*(breath?10:5);
  glow(45,-55,131,breath?'#ed9c615c':'#77608039');
@@ -238,20 +274,20 @@ function hud(){
  line(20,18,199,18,'#b5a5767a',1);line(19,19,19,80,'#b5a57671',1);
  label('W I C K',32,31,'700 8px system-ui','#e9c98e','left');
  for(let i=0;i<5;i++){const x=40+i*21;path([[x,36],[x+7,41],[x+6,49],[x,53],[x-6,49],[x-7,41]],i<p.hp?'#e5d3a8':'#2c3849',i<p.hp?'#ffebb9':'#617283',1.2);if(i<p.hp)line(x-2,42,x-1,47,'#f9f3db',2)}
- label('SEALS  '+gems.size+'/5     ·     '+(unlocked?'AIR DASH':'GROUND DASH'),32,69,'9px system-ui','#b5c8cd','left');
+ label('SEALS  '+gems.size+'/'+sealTotal+'     ·     '+(windRune?'WIND RUNE':unlocked?'AIR DASH':'GROUND DASH'),32,69,'9px system-ui','#b5c8cd','left');
  line(32,80,154,80,'#26384a',3);line(32,80,32+122*dashReady,80,dashReady>.98?'#9acdc5':'#5e8898',3);
  if(banner>0){c.globalAlpha=Math.min(banner*1.7,1);line(W/2-82,68,W/2+82,68,'#ad986e98',1);label(rooms[room].name,W/2,92,'19px Georgia','#f4dbb0');c.globalAlpha=1}
  if(toastT>0){c.globalAlpha=Math.min(toastT*2,1);c.fillStyle='#0a1423c9';c.fillRect(W/2-231,572,462,35);label(toast,W/2,595,'15px Georgia','#e4e0d3');c.globalAlpha=1}
  const r=rooms[room];if(Math.abs(p.x-r.bench)<72&&Math.abs(p.y-540)<45&&!(boss?.awake&&boss.hp>0)){label('E / REST',r.bench,451,'11px system-ui','#ffe1ac')}
  if(room===LAST_ROOM){glow(1060,486,106,'#ffd79f84');line(1060,540,1060,459,'#dbc596',3);oval(1060,471,8,16,'#fff0b0');}
- if(room<rooms.length-1){path([[1081,491],[1092,491],[1092,485],[1104,495],[1092,505],[1092,499],[1081,499]],'#e7c785');}
+ if(room!==LAST_ROOM){path([[1081,491],[1092,491],[1092,485],[1104,495],[1092,505],[1092,499],[1081,499]],'#e7c785');}
  if(boss?.awake&&boss.hp>0){const x=W/2-210,labelY=44;label('VESPER  ·  THE BELL DRAGON',W/2,labelY,'13px Georgia','#f3d1a5');c.fillStyle='#121526';c.fillRect(x,52,420,7);c.fillStyle=boss.hp>9?'#d8a06c':'#d47b64';c.fillRect(x,52,420*boss.hp/boss.max,7);c.strokeStyle='#c7a178';c.strokeRect(x+.5,52.5,420,7);}
 }
 function render(dt){
  const r=rooms[room];dashGhosts=dashGhosts.filter(e=>(e.life-=dt)>0);c.save();back(r);
  if(cameraKick&&!motionReduced)c.translate((rnd(t*500)-.5)*cameraKick,(rnd(t*438)-.5)*cameraKick);
  platforms(r);interact(r);for(const a of enemies)monster(a);dragon(boss);
- for(const o of fire){glow(o.x,o.y,43,'#ed8d58a0');oval(o.x,o.y,13,6,'#e68b55');oval(o.x+Math.sign(o.vx)*5,o.y,7,4,'#fff1b3')}
+ for(const o of fire){glow(o.x,o.y,43,o.spell?'#b489ffaf':'#ed8d58a0');oval(o.x,o.y,13,6,o.spell?'#b489fc':'#e68b55');oval(o.x+Math.sign(o.vx)*5,o.y,7,4,'#fff1b3')}
  player();
  for(const a of parts){a.life-=dt;a.x+=a.vx*dt;a.y+=a.vy*dt;a.vy+=115*dt;c.globalAlpha=clamp(a.life/.5,0,1);c.save();c.translate(a.x,a.y);c.rotate(a.life*9);c.fillStyle=a.color;c.fillRect(0,0,a.r*1.8,a.r);c.restore();}parts=parts.filter(a=>a.life>0);c.globalAlpha=1;
  foreground();c.restore();
